@@ -1,0 +1,216 @@
+{
+  "stories": [
+    {
+      "id": "morning-mountain",
+      "title": "山里的早晨",
+      "subtitle": "A morning in the mountains",
+      "level": "Beginner",
+      "minutes": 2,
+      "emoji": "🌄",
+      "artText": "山",
+      "paragraphs": [
+        [
+          {"text":"天","pinyin":"tiān","definition":"sky; day"},
+          {"text":"还","pinyin":"hái","definition":"still; yet"},
+          {"text":"没","pinyin":"méi","definition":"not; have not"},
+          {"text":"亮","pinyin":"liàng","definition":"bright; light"},
+          {"text":"，"}
+        ],
+        [
+          {"text":"小","pinyin":"xiǎo","definition":"small; little"},
+          {"text":"林","pinyin":"Lín","definition":"Lin (a person's name)"},
+          {"text":"就","pinyin":"jiù","definition":"then; already"},
+          {"text":"起床","pinyin":"qǐ chuáng","definition":"to get out of bed"},
+          {"text":"了","pinyin":"le","definition":"completed action particle"},
+          {"text":"。"}
+        ],
+        [
+          {"text":"他","pinyin":"tā","definition":"he; him"},
+          {"text":"打开","pinyin":"dǎ kāi","definition":"to open"},
+          {"text":"窗户","pinyin":"chuāng hu","definition":"window"},
+          {"text":"，"}
+        ],
+        [
+          {"text":"听见","pinyin":"tīng jiàn","definition":"to hear"},
+          {"text":"鸟","pinyin":"niǎo","definition":"bird"},
+          {"text":"在","pinyin":"zài","definition":"at; in; doing something"},
+          {"text":"树上","pinyin":"shù shàng","definition":"in a tree"},
+          {"text":"唱歌","pinyin":"chàng gē","definition":"to sing"},
+          {"text":"。"}
+        ],
+        [
+          {"text":"山","pinyin":"shān","definition":"mountain"},
+          {"text":"那边","pinyin":"nà biān","definition":"over there"},
+          {"text":"有","pinyin":"yǒu","definition":"to have; there is"},
+          {"text":"一","pinyin":"yì","definition":"one"},
+          {"text":"条","pinyin":"tiáo","definition":"measure word for long things"},
+          {"text":"小路","pinyin":"xiǎo lù","definition":"small path"},
+          {"text":"。"}
+        ],
+        [
+          {"text":"小林","pinyin":"Xiǎo Lín","definition":"Xiao Lin; Lin's name"},
+          {"text":"背上","pinyin":"bēi shàng","definition":"to put on one's back"},
+          {"text":"书包","pinyin":"shū bāo","definition":"schoolbag"},
+          {"text":"，"}
+        ],
+        [
+          {"text":"慢慢","pinyin":"màn màn","definition":"slowly"},
+          {"text":"地","pinyin":"de","definition":"adverbial particle"},
+          {"text":"走","pinyin":"zǒu","definition":"to walk"},
+          {"text":"进","pinyin":"jìn","definition":"to enter"},
+          {"text":"清晨","pinyin":"qīng chén","definition":"early morning"},
+          {"text":"的","pinyin":"de","definition":"descriptive particle"},
+          {"text":"雾","pinyin":"wù","definition":"fog"},
+          {"text":"里","pinyin":"lǐ","definition":"inside"},
+          {"text":"。"}
+        ]
+      ]
+    },
+    {
+      "id": "rainy-day",
+      "title": "雨天的约定",
+      "subtitle": "A promise on a rainy day",
+      "level": "Beginner",
+      "minutes": 3,
+      "emoji": "☔",
+      "artText": "雨",
+      "paragraphs": [
+        [
+          {"text":"下午","pinyin":"xià wǔ","definition":"afternoon"},
+          {"text":"突然","pinyin":"tū rán","definition":"suddenly"},
+          {"text":"下雨","pinyin":"xià yǔ","definition":"to rain"},
+          {"text":"了","pinyin":"le","definition":"completed action particle"},
+          {"text":"。"}
+        ],
+        [
+          {"text":"安娜","pinyin":"Ān Nà","definition":"Anna (a person's name)"},
+          {"text":"站","pinyin":"zhàn","definition":"to stand"},
+          {"text":"在","pinyin":"zài","definition":"at; in"},
+          {"text":"咖啡店","pinyin":"kā fēi diàn","definition":"coffee shop"},
+          {"text":"门口","pinyin":"mén kǒu","definition":"doorway; entrance"},
+          {"text":"，"}
+        ],
+        [
+          {"text":"看着","pinyin":"kàn zhe","definition":"to look at; watching"},
+          {"text":"天空","pinyin":"tiān kōng","definition":"sky"},
+          {"text":"发愁","pinyin":"fā chóu","definition":"to worry"},
+          {"text":"。"}
+        ],
+        [
+          {"text":"她","pinyin":"tā","definition":"she; her"},
+          {"text":"忘了","pinyin":"wàng le","definition":"to forget"},
+          {"text":"带","pinyin":"dài","definition":"to bring; to take"},
+          {"text":"雨伞","pinyin":"yǔ sǎn","definition":"umbrella"},
+          {"text":"。"}
+        ],
+        [
+          {"text":"这时","pinyin":"zhè shí","definition":"at this moment"},
+          {"text":"，"},
+          {"text":"朋友","pinyin":"péng you","definition":"friend"},
+          {"text":"阿明","pinyin":"Ā Míng","definition":"A Ming (a person's name)"},
+          {"text":"跑","pinyin":"pǎo","definition":"to run"},
+          {"text":"过来","pinyin":"guò lái","definition":"to come over"},
+          {"text":"。"}
+        ],
+        [
+          {"text":"他","pinyin":"tā","definition":"he; him"},
+          {"text":"把","pinyin":"bǎ","definition":"marks the object of an action"},
+          {"text":"伞","pinyin":"sǎn","definition":"umbrella"},
+          {"text":"分","pinyin":"fēn","definition":"to share; divide"},
+          {"text":"给","pinyin":"gěi","definition":"to give; for"},
+          {"text":"她","pinyin":"tā","definition":"she; her"},
+          {"text":"。"}
+        ],
+        [
+          {"text":"两","pinyin":"liǎng","definition":"two"},
+          {"text":"个人","pinyin":"gè rén","definition":"person"},
+          {"text":"一起","pinyin":"yì qǐ","definition":"together"},
+          {"text":"走","pinyin":"zǒu","definition":"to walk"},
+          {"text":"回家","pinyin":"huí jiā","definition":"to go home"},
+          {"text":"，"}
+        ],
+        [
+          {"text":"雨","pinyin":"yǔ","definition":"rain"},
+          {"text":"好像","pinyin":"hǎo xiàng","definition":"as if; it seems"},
+          {"text":"也","pinyin":"yě","definition":"also; too"},
+          {"text":"变","pinyin":"biàn","definition":"to become; to change"},
+          {"text":"小","pinyin":"xiǎo","definition":"small; light"},
+          {"text":"了","pinyin":"le","definition":"change-of-state particle"},
+          {"text":"。"}
+        ]
+      ]
+    },
+    {
+      "id": "market-morning",
+      "title": "热闹的菜市场",
+      "subtitle": "A lively morning market",
+      "level": "Elementary",
+      "minutes": 3,
+      "emoji": "🍊",
+      "artText": "早",
+      "paragraphs": [
+        [
+          {"text":"周六","pinyin":"Zhōu liù","definition":"Saturday"},
+          {"text":"早上","pinyin":"zǎo shang","definition":"morning"},
+          {"text":"，"},
+          {"text":"爷爷","pinyin":"yé ye","definition":"grandfather (paternal)"},
+          {"text":"带","pinyin":"dài","definition":"to take; to bring"},
+          {"text":"我","pinyin":"wǒ","definition":"I; me"},
+          {"text":"去","pinyin":"qù","definition":"to go"},
+          {"text":"菜市场","pinyin":"cài shì chǎng","definition":"vegetable market"},
+          {"text":"。"}
+        ],
+        [
+          {"text":"市场","pinyin":"shì chǎng","definition":"market"},
+          {"text":"里","pinyin":"lǐ","definition":"inside"},
+          {"text":"人","pinyin":"rén","definition":"person; people"},
+          {"text":"很多","pinyin":"hěn duō","definition":"many; a lot"},
+          {"text":"，"}
+        ],
+        [
+          {"text":"大家","pinyin":"dà jiā","definition":"everyone"},
+          {"text":"一边","pinyin":"yì biān","definition":"while; at the same time"},
+          {"text":"买东西","pinyin":"mǎi dōng xi","definition":"to shop; buy things"},
+          {"text":"，"}
+        ],
+        [
+          {"text":"一边","pinyin":"yì biān","definition":"while; at the same time"},
+          {"text":"聊天","pinyin":"liáo tiān","definition":"to chat"},
+          {"text":"。"}
+        ],
+        [
+          {"text":"爷爷","pinyin":"yé ye","definition":"grandfather (paternal)"},
+          {"text":"买了","pinyin":"mǎi le","definition":"bought"},
+          {"text":"一","pinyin":"yì","definition":"one"},
+          {"text":"袋","pinyin":"dài","definition":"measure word for bags"},
+          {"text":"橘子","pinyin":"jú zi","definition":"mandarin orange"},
+          {"text":"，"}
+        ],
+        [
+          {"text":"还","pinyin":"hái","definition":"also; in addition"},
+          {"text":"送","pinyin":"sòng","definition":"to give; to deliver"},
+          {"text":"了","pinyin":"le","definition":"completed action particle"},
+          {"text":"我","pinyin":"wǒ","definition":"I; me"},
+          {"text":"一","pinyin":"yì","definition":"one"},
+          {"text":"个","pinyin":"gè","definition":"general measure word"},
+          {"text":"红","pinyin":"hóng","definition":"red"},
+          {"text":"苹果","pinyin":"píng guǒ","definition":"apple"},
+          {"text":"。"}
+        ],
+        [
+          {"text":"回家","pinyin":"huí jiā","definition":"to go home"},
+          {"text":"的","pinyin":"de","definition":"descriptive particle"},
+          {"text":"路上","pinyin":"lù shàng","definition":"on the way"},
+          {"text":"，"},
+          {"text":"我","pinyin":"wǒ","definition":"I; me"},
+          {"text":"闻到","pinyin":"wén dào","definition":"to smell"},
+          {"text":"橘子","pinyin":"jú zi","definition":"mandarin orange"},
+          {"text":"淡淡","pinyin":"dàn dàn","definition":"faint; light"},
+          {"text":"的","pinyin":"de","definition":"descriptive particle"},
+          {"text":"香味","pinyin":"xiāng wèi","definition":"fragrance; smell"},
+          {"text":"。"}
+        ]
+      ]
+    }
+  ]
+}
