@@ -101,6 +101,11 @@ button { color: inherit; }
 .search-wrap input { width: 100%; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 11px; }
 .search-wrap input::placeholder { color: #a4a89e; }
 .search-wrap:focus-within { border-color: #9db19e; box-shadow: 0 0 0 3px rgba(83, 121, 99, .1); }
+#storyGrid { display: block; }
+.story-group + .story-group { margin-top: 32px; }
+.story-group-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 14px; }
+.story-group-heading .eyebrow { margin-bottom: 5px; }
+.story-group-heading h3 { margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 500; letter-spacing: -.025em; }
 .story-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
 .story-card { min-width: 0; padding: 0; overflow: hidden; border: 1px solid #e9e8df; border-radius: 8px; background: var(--white); text-align: left; cursor: pointer; transition: transform .22s ease, box-shadow .22s ease; }
 .story-card:hover, .story-card:focus-visible { transform: translateY(-4px); box-shadow: 0 11px 26px rgba(39, 61, 47, .09); outline: none; }
@@ -119,6 +124,7 @@ button { color: inherit; }
 .minutes { color: #a2a59a; font-size: 10px; }
 .card-title { margin: 0; font-family: var(--chinese); font-size: 23px; font-weight: 500; line-height: 1.4; }
 .card-subtitle { margin: 3px 0 0; color: #92958b; font-family: var(--serif); font-size: 12px; font-style: italic; }
+.card-series-part { display: inline-block; margin-top: 7px; color: #92958b; font-size: 9px; font-weight: 600; letter-spacing: .04em; }
 .card-read { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 11px; border-top: 1px solid #f0efe8; color: var(--green-dark); font-size: 10px; font-weight: 700; }
 .card-read span:last-child { font-size: 15px; transition: transform .2s ease; }
 .story-card:hover .card-read span:last-child { transform: translateX(4px); }
@@ -175,6 +181,8 @@ noscript { display: block; padding: 20px; color: var(--ink); text-align: center;
   .shelf-heading h2 { font-size: 27px; }
   .search-wrap { width: 150px; flex: 0 0 150px; margin-top: 18px; }
   .story-grid { grid-template-columns: 1fr; gap: 13px; }
+  .story-group + .story-group { margin-top: 26px; }
+  .story-group-heading h3 { font-size: 19px; }
   .story-card { display: grid; grid-template-columns: 112px 1fr; min-height: 132px; }
   .card-art { height: 100%; min-height: 132px; }
   .card-art .card-emoji { font-size: 38px; }

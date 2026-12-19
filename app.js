@@ -57,6 +57,15 @@ function createStoryCard(story, index) {
   subtitle.className = "card-subtitle";
   subtitle.textContent = story.subtitle;
 
+  if (story.series) {
+    const seriesPart = document.createElement("span");
+    seriesPart.className = "card-series-part";
+    seriesPart.textContent = `Part ${story.series.part} of ${story.series.total}`;
+    body.append(meta, title, subtitle, seriesPart);
+  } else {
+    body.append(meta, title, subtitle);
+  }
+
   const read = document.createElement("span");
   read.className = "card-read";
   const readLabel = document.createElement("span");
@@ -66,7 +75,7 @@ function createStoryCard(story, index) {
   arrow.textContent = "→";
   read.append(readLabel, arrow);
 
-  body.append(meta, title, subtitle, read);
+  body.append(read);
   card.append(art, body);
   return card;
 }
@@ -75,9 +84,37 @@ function renderStoryCards(query = "") {
   const normalizedQuery = query.trim().toLocaleLowerCase();
   const matchingStories = stories
     .map((story, index) => ({ story, index }))
-    .filter(({ story }) => `${story.title} ${story.subtitle} ${story.level}`.toLocaleLowerCase().includes(normalizedQuery));
+    .filter(({ story }) => `${story.title} ${story.subtitle} ${story.level} ${story.series?.title ?? ""}`.toLocaleLowerCase().includes(normalizedQuery));
 
-  storyGrid.replaceChildren(...matchingStories.map(({ story, index }) => createStoryCard(story, index)));
+  const groups = new Map();
+  for (const entry of matchingStories) {
+    const groupId = entry.story.series?.id ?? "standalone";
+    if (!groups.has(groupId)) groups.set(groupId, []);
+    groups.get(groupId).push(entry);
+  }
+
+  const sections = [];
+  for (const [groupId, entries] of groups) {
+    const section = document.createElement("section");
+    section.className = "story-group";
+
+    const heading = document.createElement("div");
+    heading.className = "story-group-heading";
+    const label = document.createElement("p");
+    label.className = "eyebrow";
+    label.textContent = groupId === "standalone" ? "From the story shelf" : `${entries[0].story.series.total}-part series`;
+    const title = document.createElement("h3");
+    title.textContent = groupId === "standalone" ? "Little reads" : entries[0].story.series.title;
+    heading.append(label, title);
+
+    const grid = document.createElement("div");
+    grid.className = "story-grid";
+    grid.append(...entries.map(({ story, index }) => createStoryCard(story, index)));
+    section.append(heading, grid);
+    sections.push(section);
+  }
+
+  storyGrid.replaceChildren(...sections);
   emptyState.hidden = matchingStories.length > 0;
 }
 
@@ -139,7 +176,8 @@ function navigateToStory(index) {
   currentStoryIndex = index;
   closeTooltip();
 
-  document.querySelector("#readerMeta").textContent = `${story.level} · ${story.minutes} MIN READ`;
+  const seriesMeta = story.series ? ` · PART ${story.series.part} OF ${story.series.total}` : "";
+  document.querySelector("#readerMeta").textContent = `${story.level} · ${story.minutes} MIN READ${seriesMeta}`;
   const title = document.querySelector("#readerTitle");
   title.textContent = story.title;
   title.lang = "zh-Hans";

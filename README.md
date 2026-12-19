@@ -15,6 +15,12 @@ Add another object to the `stories` array in [`stories.json`](./stories.json):
   "minutes": 2,
   "emoji": "🌱",
   "artText": "春",
+  "series": {
+    "id": "spring-days",
+    "title": "Spring Days",
+    "part": 1,
+    "total": 5
+  },
   "paragraphs": [
     [
       {"text": "春天", "pinyin": "chūn tiān", "definition": "spring"},
@@ -29,6 +35,7 @@ Add another object to the `stories` array in [`stories.json`](./stories.json):
 - Words with both `pinyin` and `definition` become interactive. Punctuation can be a plain `{"text":"。"}` item.
 - Keep each word (including its attached punctuation) in `text`; pinyin and definitions may be in English.
 - Use a unique `id`. The shelf search matches the title, English subtitle, and level.
+- To group stories into a series, add the same `series.id`, `series.title`, and `series.total` to each story, and give each its own `series.part`.
 
 ## Publish on GitHub Pages
 
