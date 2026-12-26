@@ -1,0 +1,25 @@
+{
+  "songs": [
+    {
+      "id": "dang-ni",
+      "title": "当你",
+      "titlePinyin": "Dāng Nǐ",
+      "titleTranslation": "When You",
+      "artist": "JJ Lin (林俊杰)",
+      "vocabulary": [
+        {
+          "text": "当",
+          "pinyin": "dāng",
+          "definition": "when; as"
+        },
+        {
+          "text": "你",
+          "pinyin": "nǐ",
+          "definition": "you"
+        }
+      ],
+      "youtubeUrl": "https://www.youtube.com/results?search_query=JJ+Lin+Dang+Ni",
+      "spotifyUrl": "https://open.spotify.com/search/JJ%20Lin%20Dang%20Ni"
+    }
+  ]
+}

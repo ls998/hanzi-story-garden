@@ -37,6 +37,10 @@ Add another object to the `stories` array in [`stories.json`](./stories.json):
 - Use a unique `id`. The shelf search matches the title, English subtitle, and level.
 - To group stories into a series, add the same `series.id`, `series.title`, and `series.total` to each story, and give each its own `series.part`.
 
+## Add a song
+
+Add a song object to the `songs` array in [`songs.json`](./songs.json). The shelf is for song metadata and vocabulary study; add title vocabulary, not copyrighted lyrics.
+
 ## Publish on GitHub Pages
 
 The included Actions workflow deploys the site whenever changes are pushed to `main`. In the repository, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source if it is not already selected. The site will then be available at:

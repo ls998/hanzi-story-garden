@@ -131,6 +131,31 @@ button { color: inherit; }
 .empty-state { padding: 35px 0; color: var(--muted); text-align: center; font-size: 13px; }
 .home-footer { padding: 0 0 26px; color: #a2a59a; font-family: var(--serif); font-size: 11px; font-style: italic; text-align: center; }
 .home-footer span { padding-left: 5px; color: #c79659; }
+.song-shelf { padding-top: 35px; }
+.song-count { padding-bottom: 3px; color: #92958b; font-family: var(--serif); font-size: 12px; font-style: italic; }
+.song-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.song-card { display: grid; grid-template-columns: 190px minmax(0, 1fr); overflow: hidden; border: 1px solid #e9e8df; border-radius: 8px; background: var(--white); }
+.song-cover { position: relative; display: grid; place-items: center; min-height: 245px; overflow: hidden; background: #e5e9dc; }
+.song-cover::before, .song-cover::after { position: absolute; border: 1px solid rgba(83,121,99,.18); border-radius: 50%; content: ""; }
+.song-cover::before { width: 210px; height: 210px; }
+.song-cover::after { width: 154px; height: 154px; }
+.song-note { position: relative; z-index: 1; color: #537963; font-family: var(--serif); font-size: 65px; }
+.song-cover-character { position: absolute; right: 14px; bottom: 9px; color: rgba(53,90,70,.38); font-family: var(--chinese); font-size: 34px; }
+.song-content { padding: 24px 28px; }
+.song-content .eyebrow { margin-bottom: 8px; }
+.song-title { margin: 0; font-family: var(--chinese); font-size: 31px; font-weight: 500; line-height: 1.4; }
+.song-pinyin { margin: 2px 0 0; color: var(--green); font-size: 12px; letter-spacing: .06em; }
+.song-translation { margin: 7px 0 18px; color: #92958b; font-family: var(--serif); font-size: 13px; font-style: italic; }
+.vocabulary-heading { margin: 0 0 8px; color: #858c80; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.song-vocabulary { display: flex; flex-wrap: wrap; gap: 8px; }
+.vocabulary-item { display: grid; grid-template-columns: auto auto; gap: 2px 8px; min-width: 112px; padding: 8px 10px; border: 1px solid #edede5; border-radius: 5px; background: #fbfaf5; }
+.vocabulary-hanzi { grid-row: span 2; align-self: center; color: var(--ink); font-family: var(--chinese); font-size: 20px; }
+.vocabulary-pinyin { color: var(--green); font-size: 10px; }
+.vocabulary-definition { color: #92958b; font-size: 10px; }
+.song-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 17px; }
+.song-links a { color: var(--green-dark); font-size: 10px; font-weight: 700; text-decoration: none; }
+.song-links a::after { padding-left: 4px; content: "↗"; }
+.song-links a:hover { text-decoration: underline; }
 
 .reader-view { min-height: calc(100vh - 76px); padding: 0 24px 70px; }
 .reader-toolbar { max-width: 900px; height: 60px; margin: auto; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
@@ -183,6 +208,17 @@ noscript { display: block; padding: 20px; color: var(--ink); text-align: center;
   .story-grid { grid-template-columns: 1fr; gap: 13px; }
   .story-group + .story-group { margin-top: 26px; }
   .story-group-heading h3 { font-size: 19px; }
+  .song-count { max-width: 125px; margin-top: 19px; text-align: right; line-height: 1.5; }
+  .song-card { grid-template-columns: 92px minmax(0, 1fr); }
+  .song-cover { min-height: 100%; }
+  .song-cover::before { width: 125px; height: 125px; }
+  .song-cover::after { width: 92px; height: 92px; }
+  .song-note { font-size: 45px; }
+  .song-cover-character { right: 8px; bottom: 6px; font-size: 23px; }
+  .song-content { padding: 15px 14px; }
+  .song-title { font-size: 26px; }
+  .song-translation { margin-bottom: 14px; font-size: 12px; }
+  .song-links { gap: 12px; }
   .story-card { display: grid; grid-template-columns: 112px 1fr; min-height: 132px; }
   .card-art { height: 100%; min-height: 132px; }
   .card-art .card-emoji { font-size: 38px; }

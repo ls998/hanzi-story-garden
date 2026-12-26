@@ -1,4 +1,5 @@
 const storyGrid = document.querySelector("#storyGrid");
+const songGrid = document.querySelector("#songGrid");
 const homeView = document.querySelector("#homeView");
 const readerView = document.querySelector("#readerView");
 const searchInput = document.querySelector("#storySearch");
@@ -116,6 +117,91 @@ function renderStoryCards(query = "") {
 
   storyGrid.replaceChildren(...sections);
   emptyState.hidden = matchingStories.length > 0;
+}
+
+function createSongCard(song) {
+  const card = document.createElement("article");
+  card.className = "song-card";
+
+  const cover = document.createElement("div");
+  cover.className = "song-cover";
+  cover.setAttribute("aria-hidden", "true");
+  const note = document.createElement("span");
+  note.className = "song-note";
+  note.textContent = "♫";
+  const coverCharacter = document.createElement("span");
+  coverCharacter.className = "song-cover-character";
+  coverCharacter.textContent = song.title;
+  cover.append(note, coverCharacter);
+
+  const content = document.createElement("div");
+  content.className = "song-content";
+  const kicker = document.createElement("p");
+  kicker.className = "eyebrow";
+  kicker.textContent = "Song study";
+  const title = document.createElement("h3");
+  title.className = "song-title";
+  title.lang = "zh-Hans";
+  title.textContent = song.title;
+  const pinyin = document.createElement("p");
+  pinyin.className = "song-pinyin";
+  pinyin.textContent = song.titlePinyin;
+  const translation = document.createElement("p");
+  translation.className = "song-translation";
+  translation.textContent = `“${song.titleTranslation}” · ${song.artist}`;
+
+  const vocabularyHeading = document.createElement("p");
+  vocabularyHeading.className = "vocabulary-heading";
+  vocabularyHeading.textContent = "Title vocabulary";
+  const vocabulary = document.createElement("div");
+  vocabulary.className = "song-vocabulary";
+  for (const word of song.vocabulary) {
+    const item = document.createElement("div");
+    item.className = "vocabulary-item";
+    const hanzi = document.createElement("span");
+    hanzi.className = "vocabulary-hanzi";
+    hanzi.lang = "zh-Hans";
+    hanzi.textContent = word.text;
+    const wordPinyin = document.createElement("span");
+    wordPinyin.className = "vocabulary-pinyin";
+    wordPinyin.textContent = word.pinyin;
+    const definition = document.createElement("span");
+    definition.className = "vocabulary-definition";
+    definition.textContent = word.definition;
+    item.append(hanzi, wordPinyin, definition);
+    vocabulary.append(item);
+  }
+
+  const links = document.createElement("div");
+  links.className = "song-links";
+  for (const [label, url] of [["Listen on YouTube", song.youtubeUrl], ["Find on Spotify", song.spotifyUrl]]) {
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.textContent = label;
+    links.append(link);
+  }
+
+  content.append(kicker, title, pinyin, translation, vocabularyHeading, vocabulary, links);
+  card.append(cover, content);
+  return card;
+}
+
+async function loadSongs() {
+  const songEmptyState = document.querySelector("#songEmptyState");
+  try {
+    const response = await fetch("./songs.json");
+    if (!response.ok) throw new Error(`Could not load songs.json (${response.status})`);
+    const data = await response.json();
+    if (!Array.isArray(data.songs)) throw new Error("songs.json must contain a songs array.");
+    songGrid.replaceChildren(...data.songs.map(createSongCard));
+    songEmptyState.hidden = data.songs.length > 0;
+  } catch (error) {
+    songGrid.replaceChildren();
+    songEmptyState.hidden = false;
+    console.error(error);
+  }
 }
 
 function closeTooltip() {
@@ -277,3 +363,4 @@ async function loadStories() {
 }
 
 loadStories();
+loadSongs();
