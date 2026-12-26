@@ -16,6 +16,44 @@ let tooltipPinned = false;
 let textSize = 23;
 
 const storyArtClasses = ["", "sunset", "rain", "market"];
+const lyricDefinitions = {
+  "如果有一天": "if one day",
+  "我回到从前": "I return to the past",
+  "回到最原始的我": "return to my original self",
+  "你是否会觉得我不错": "would you think I am good",
+  "我离你遥远": "I am far away from you",
+  "不能再和你相约": "can no longer meet you",
+  "你是否会发觉": "would you notice",
+  "我已经说再见": "I have already said goodbye",
+  "当你的眼睛 眯着笑": "when your eyes narrow in a smile",
+  "当你喝可乐 当你吵": "when you drink cola, when you fuss",
+  "我想对你好": "I want to treat you well",
+  "你从来不知道": "you never know",
+  "想你 想你": "thinking of you, thinking of you",
+  "也会变成嗜好": "also becomes a habit",
+  "当你说今天的烦恼": "when you talk about today's troubles",
+  "当你说夜深": "when you say it is late at night",
+  "你睡不着": "you cannot sleep",
+  "我想对你说": "I want to tell you",
+  "却害怕都说错": "but I fear saying it all wrong",
+  "好喜欢你 知不知道": "I really like you, do you know",
+  "梦想都实现": "all dreams come true",
+  "回忆都成了永远": "memories all become forever",
+  "你是否还会 记得今天": "will you still remember today",
+  "我们都发觉": "we both discover",
+  "原来什么都可以": "it turns out anything is possible",
+  "我们是否还会": "will we still",
+  "停留在这里": "stay here",
+  "也許空虛讓我": "perhaps emptiness makes me",
+  "想得太多": "think too much",
+  "也許該回到被窩": "perhaps I should return to bed",
+  "夢裡會相遇": "we will meet in dreams",
+  "就毫不猶豫": "then without hesitation",
+  "大聲的說我要說": "say aloud what I want to say",
+  "好喜欢你 知不知(道)": "I really like you, do you know",
+  "lalalalala lalala": "la la la",
+  "lalalalala lala lala": "la la la"
+};
 
 function createStoryCard(story, index) {
   const card = document.createElement("button");
@@ -149,6 +187,24 @@ function createSongCard(song) {
   const translation = document.createElement("p");
   translation.className = "song-translation";
   translation.textContent = `“${song.titleTranslation}” · ${song.artist}`;
+
+  if (Array.isArray(song.lyrics) && song.lyrics.length > 0) {
+    const lyrics = document.createElement("details");
+    lyrics.className = "song-lyrics";
+    const summary = document.createElement("summary");
+    summary.textContent = "Show lyrics";
+    lyrics.append(summary);
+
+    const lyricLines = document.createElement("div");
+    lyricLines.className = "lyric-lines";
+    lyricLines.append(...song.lyrics.map((line) => {
+      const lyricLine = createParagraph([{ ...line, definition: line.definition ?? lyricDefinitions[line.text] }]);
+      lyricLine.className = "lyric-line";
+      return lyricLine;
+    }));
+    lyrics.append(lyricLines);
+    content.append(lyrics);
+  }
 
   const vocabularyHeading = document.createElement("p");
   vocabularyHeading.className = "vocabulary-heading";

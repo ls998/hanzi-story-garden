@@ -39,7 +39,17 @@ Add another object to the `stories` array in [`stories.json`](./stories.json):
 
 ## Add a song
 
-Add a song object to the `songs` array in [`songs.json`](./songs.json). The shelf is for song metadata and vocabulary study; add title vocabulary, not copyrighted lyrics.
+Add a song object to the `songs` array in [`songs.json`](./songs.json). The shelf supports title vocabulary and optional lyric lines. Only add lyric text you are authorized to publish:
+
+```json
+{
+  "lyrics": [
+    {"text": "歌词", "pinyin": "gēcí", "definition": "lyric"}
+  ]
+}
+```
+
+Lyric lines appear in a collapsible reader on the song card and use the same tap/hover tooltip as story words. If a line does not include a definition, the reader uses the built-in definition for known study songs.
 
 ## Publish on GitHub Pages
 

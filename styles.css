@@ -146,6 +146,11 @@ button { color: inherit; }
 .song-title { margin: 0; font-family: var(--chinese); font-size: 31px; font-weight: 500; line-height: 1.4; }
 .song-pinyin { margin: 2px 0 0; color: var(--green); font-size: 12px; letter-spacing: .06em; }
 .song-translation { margin: 7px 0 18px; color: #92958b; font-family: var(--serif); font-size: 13px; font-style: italic; }
+.song-lyrics { margin: 0 0 18px; border-top: 1px solid #edede5; border-bottom: 1px solid #edede5; }
+.song-lyrics summary { padding: 10px 0; color: var(--green-dark); cursor: pointer; font-size: 10px; font-weight: 700; letter-spacing: .12em; list-style-position: inside; text-transform: uppercase; }
+.lyric-lines { display: grid; gap: 11px; padding: 2px 0 15px; max-height: 390px; overflow-y: auto; }
+.lyric-line { margin: 0; }
+.song-lyrics .story-word { padding: 0 2px; color: var(--ink); font-family: var(--chinese); font-size: 17px; line-height: 1.5; }
 .vocabulary-heading { margin: 0 0 8px; color: #858c80; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .song-vocabulary { display: flex; flex-wrap: wrap; gap: 8px; }
 .vocabulary-item { display: grid; grid-template-columns: auto auto; gap: 2px 8px; min-width: 112px; padding: 8px 10px; border: 1px solid #edede5; border-radius: 5px; background: #fbfaf5; }
