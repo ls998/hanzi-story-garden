@@ -49,7 +49,7 @@ Add a song object to the `songs` array in [`songs.json`](./songs.json). The shel
 }
 ```
 
-Lyric lines appear in a collapsible reader on the song card and use the same tap/hover tooltip as story words. If a line does not include a definition, the reader uses the built-in definition for known study songs.
+Clicking a song opens the full-page reader and uses the same tap/hover tooltip as story words. If a line does not include a definition, the reader uses the built-in definition for known study songs.
 
 ## Publish on GitHub Pages
 

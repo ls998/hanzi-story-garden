@@ -10,7 +10,10 @@ const tooltipDefinition = document.querySelector("#tooltipDefinition");
 const storyText = document.querySelector("#storyText");
 
 let stories = [];
+let songs = [];
 let currentStoryIndex = -1;
+let currentSongIndex = -1;
+let readerMode = "story";
 let activeWord = null;
 let tooltipPinned = false;
 let textSize = 23;
@@ -157,9 +160,10 @@ function renderStoryCards(query = "") {
   emptyState.hidden = matchingStories.length > 0;
 }
 
-function createSongCard(song) {
+function createSongCard(song, index) {
   const card = document.createElement("article");
   card.className = "song-card";
+  card.dataset.songIndex = String(index);
 
   const cover = document.createElement("div");
   cover.className = "song-cover";
@@ -187,24 +191,6 @@ function createSongCard(song) {
   const translation = document.createElement("p");
   translation.className = "song-translation";
   translation.textContent = `“${song.titleTranslation}” · ${song.artist}`;
-
-  if (Array.isArray(song.lyrics) && song.lyrics.length > 0) {
-    const lyrics = document.createElement("details");
-    lyrics.className = "song-lyrics";
-    const summary = document.createElement("summary");
-    summary.textContent = "Show lyrics";
-    lyrics.append(summary);
-
-    const lyricLines = document.createElement("div");
-    lyricLines.className = "lyric-lines";
-    lyricLines.append(...song.lyrics.map((line) => {
-      const lyricLine = createParagraph([{ ...line, definition: line.definition ?? lyricDefinitions[line.text] }]);
-      lyricLine.className = "lyric-line";
-      return lyricLine;
-    }));
-    lyrics.append(lyricLines);
-    content.append(lyrics);
-  }
 
   const vocabularyHeading = document.createElement("p");
   vocabularyHeading.className = "vocabulary-heading";
@@ -239,7 +225,12 @@ function createSongCard(song) {
     links.append(link);
   }
 
-  content.append(kicker, title, pinyin, translation, vocabularyHeading, vocabulary, links);
+  const read = document.createElement("button");
+  read.className = "song-read";
+  read.type = "button";
+  read.textContent = "Read lyrics →";
+
+  content.append(kicker, title, pinyin, translation, vocabularyHeading, vocabulary, read, links);
   card.append(cover, content);
   return card;
 }
@@ -251,7 +242,8 @@ async function loadSongs() {
     if (!response.ok) throw new Error(`Could not load songs.json (${response.status})`);
     const data = await response.json();
     if (!Array.isArray(data.songs)) throw new Error("songs.json must contain a songs array.");
-    songGrid.replaceChildren(...data.songs.map(createSongCard));
+    songs = data.songs;
+    songGrid.replaceChildren(...songs.map(createSongCard));
     songEmptyState.hidden = data.songs.length > 0;
   } catch (error) {
     songGrid.replaceChildren();
@@ -315,7 +307,9 @@ function createParagraph(segments) {
 function navigateToStory(index) {
   if (index < 0 || index >= stories.length) return;
   const story = stories[index];
+  readerMode = "story";
   currentStoryIndex = index;
+  currentSongIndex = -1;
   closeTooltip();
 
   const seriesMeta = story.series ? ` · PART ${story.series.part} OF ${story.series.total}` : "";
@@ -331,8 +325,34 @@ function navigateToStory(index) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function navigateToSong(index) {
+  if (index < 0 || index >= songs.length) return;
+  const song = songs[index];
+  readerMode = "song";
+  currentSongIndex = index;
+  currentStoryIndex = -1;
+  closeTooltip();
+
+  document.querySelector("#readerMeta").textContent = `SONG STUDY · ${song.artist.toUpperCase()}`;
+  const title = document.querySelector("#readerTitle");
+  title.textContent = song.title;
+  title.lang = "zh-Hans";
+  document.querySelector("#readerSubtitle").textContent = `${song.titlePinyin} · “${song.titleTranslation}”`;
+  storyText.replaceChildren(...song.lyrics.map((line) => createParagraph([
+    { ...line, definition: line.definition ?? lyricDefinitions[line.text] }
+  ])));
+  document.querySelector("#storyNavigation").replaceChildren();
+  homeView.hidden = true;
+  readerView.hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 function renderStoryNavigation() {
   const navigation = document.querySelector("#storyNavigation");
+  if (readerMode !== "story") {
+    navigation.replaceChildren();
+    return;
+  }
   const previous = document.createElement("button");
   previous.type = "button";
   previous.disabled = currentStoryIndex === 0;
@@ -351,6 +371,12 @@ function renderStoryNavigation() {
 storyGrid.addEventListener("click", (event) => {
   const card = event.target.closest("[data-story-index]");
   if (card) navigateToStory(Number(card.dataset.storyIndex));
+});
+
+songGrid.addEventListener("click", (event) => {
+  if (event.target.closest("a")) return;
+  const card = event.target.closest("[data-song-index]");
+  if (card) navigateToSong(Number(card.dataset.songIndex));
 });
 
 searchInput.addEventListener("input", () => renderStoryCards(searchInput.value));
